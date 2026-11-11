@@ -42,13 +42,10 @@ Tested with
 - **Python:** 3.10, **Django:** 4.2 (legacy)
 - **Python:** 3.9, **Django:** 3.2 (legacy)
 
-0.21.0
+0.21.1
 
-  * generalizes `SearchFilter` for JSON fields
-  * adds individual benchmarks API
-  * enables fitler by tags in accessibles/engaged benchmarks API
-  * fixes counting unanswered questions in the presence of unit equivalence
-  * handles candidate answers more predictably
+  * fixes incorrect ordering of answers to put primary answer at index 0
+  * fixes completion-rate dates going backward after the final sunday
 
 [previous release notes](changelog)
 
