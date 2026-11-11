@@ -137,7 +137,7 @@ def attach_answers(units, questions_by_key, queryset,
         else:
             default_unit_slug = default_unit.get('slug')
             default_unit_system = default_unit.get('system')
-        if (default_unit_system and
+        if (default_unit_system is not None and
             default_unit_system in Unit.NUMERICAL_SYSTEMS):
             alt_default_units = set(UnitEquivalences.objects.filter(
                 source__slug=default_unit_slug).values_list(
