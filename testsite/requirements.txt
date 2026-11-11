@@ -1,15 +1,18 @@
+# Unified requirements file supporting py37-django3.2, py39-django4.2,
+# py312-django5.2, and py314-django6.1 for djaodjin-survey
+
 Django==3.2.25 ; python_version < "3.9"
 Django==4.2.30 ; python_version >= "3.9" and python_version < "3.12"
-Django==5.2.16 ; python_version >= "3.12" and python_version < "3.14"
-Django==6.0.7  ; python_version >= "3.14"
+Django==5.2.17 ; python_version >= "3.12" and python_version < "3.14"
+Django==6.1.3  ; python_version >= "3.14"
 djangorestframework==3.14.0 ; python_version < "3.9"
-djangorestframework==3.15.2 ; python_version >= "3.9" # Breaking
-                                  # changes in 3.15.0 and 3.15.1
-                                  # were reverted in 3.15.2.
-                                  # Requires Django >=4.2 and
-                                  # Python >=3.8. See release notes
-                                  # for details:
-                                  # https://github.com/encode/django-rest-framework/releases
+                             # 3.12.4 not compatible with Django4.2
+djangorestframework==3.15.2 ;python_version >= "3.9" and python_version < "3.12"
+                             # Breaking changes in 3.15.0 and 3.15.1.
+                             # Requires Django>=4.2 and Python >=3.8.
+djangorestframework==3.18.3 ; python_version >= "3.12"
+                             # 3.18 dropped support for Django4.2
+
 monotonic==1.6
 python-dateutil==2.8.2
 
@@ -27,7 +30,9 @@ django-extensions==4.1      ; python_version >= "3.10"
 django-extensions==3.2.3    ; python_version < "3.10"
                                   # 3.2.0 required by Django==4.0
 gunicorn==23.0.0                  # requires Py3.7
-PyJWT==2.13.0                     # 2.11.0 supports Python 3.14
+PyJWT==2.8.0                ; python_version < "3.9"
+PyJWT==2.15.1               ; python_version >= "3.9"
+                                  # 2.11.0 supports Python 3.14
                                   # 2.10.0 requires Python>=3.9
                                   # 2.6.0 requires Python>=3.7
 
