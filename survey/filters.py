@@ -144,8 +144,23 @@ class SearchFilter(BaseSearchFilter):
 
         queryset = queryset.filter(reduce(operator.or_, conditions))
 
+        # Implementation Note:
+        # `get_engaged_accounts` generates a `_portfolios` relation
+        # in order to add the grantee condition. i.e.:
+        # ```
+        # LEFT OUTER JOIN survey_portfolio _portfolios
+        # ON djaopsp_account.id = survey_portfolio.account_id AND
+        #    _portfolios.grantee_id IN (...)
+        # ```
+        # If we do not replace
+        #   `json_search_fields = ('portfolios__extra__tags',)` by
+        #   `json_search_fields = ('_portfolios__extra__tags',)`,
+        # an additional join to `survey_portfolio` is created for the search
+        # filter. `must_call_distinct` relies on actual model relations,
+        # thus we remove the '_' to match the 'portfolios' related name.
         must_call_distinct_fields = search_fields + tuple(
-            json_search_fields_prefixes.keys())
+            [field_prefix.lstrip('_')
+             for field_prefix in json_search_fields_prefixes.keys()])
         if self.must_call_distinct(queryset, must_call_distinct_fields):
             # Filtering against a many-to-many field requires us to
             # call queryset.distinct() in order to avoid duplicate items

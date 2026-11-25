@@ -267,8 +267,12 @@ def get_engaged_accounts(grantees, campaign=None,
         queryset = queryset.filter(reduce(operator.or_, conditions))
 
     queryset = queryset.distinct().annotate(
+        _portfolios=models.FilteredRelation(
+            'portfolios',
+            condition=models.Q(portfolios__grantee__in=grantees))
+        ).annotate(
         _extra=models.Aggregate(
-            Cast('portfolios__extra', output_field=models.JSONField()),
+            Cast('_portfolios__extra', output_field=models.JSONField()),
             function=as_sql_jsonb_agg(),
             output_field=models.JSONField()),
         _optin_extra=models.Aggregate(
